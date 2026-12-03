@@ -8,4 +8,4 @@
 - [x] Step 5: Events — Month/List, filters, saved-club dots, day details and prototype messages.
 - [x] Redesign Events with large sliding event cards and a smaller side calendar.
 - [x] Replace individual event click-through with a vertical feed of multiple event cards.
-- [ ] Step 6: Polish — waiting for its build step.
+- [x] Step 6: Polish — focus, hover, links, console checks.

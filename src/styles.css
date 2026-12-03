@@ -1286,3 +1286,22 @@
   color: var(--muted-foreground);
   margin-bottom: 16px;
 }
+
+/* Step 6 polish: one consistent keyboard focus ring and card hover feedback. */
+a:focus-visible,
+[role="region"]:focus-visible,
+[role="checkbox"]:focus-visible,
+.filter-option:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.event-feed-card {
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+.event-feed-card:hover {
+  box-shadow: 0 6px 18px rgb(31 27 27 / 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
