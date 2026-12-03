@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { FilterDropdown } from "./filter-dropdown";
 import { EventMonth } from "./event-month";
 import { EventDetails } from "./event-details";
-import { EventCarousel } from "./event-carousel";
+import { EventFeed } from "./event-feed";
 export function EventsScreen({
   date,
   onSelect,
@@ -81,7 +81,7 @@ export function EventsScreen({
               aria-pressed={view === "month"}
               onClick={() => setView("month")}
             >
-              Featured
+              Cards
             </Button>
             <Button
               variant="segment"
@@ -102,7 +102,7 @@ export function EventsScreen({
         </div>
       ) : view === "month" ? (
         <div className="events-month-layout">
-          <EventCarousel events={filtered} date={date} onSelect={onSelect} />
+          <EventFeed events={filtered} date={date} />
           <EventMonth
             month={month}
             selectedDate={date}

@@ -38,4 +38,4 @@ use the editor.
 - Define organization filter options and matching in one pure module, and reuse the controlled checkbox dropdown so AND/OR behavior stays consistent across discovery screens.
 - Reuse `JoiningFacts` in the profile sidebar and Join dialog, with pure profile helpers for joining eligibility and upcoming events to prevent contradictory club details.
 - Keep calendar generation, inherited event filters and date ranges in pure UTC helpers; use Sunday–Saturday weeks to match the calendar headings and share event detail rendering between Month and List.
-- Keep featured event navigation in `EventCarousel`, synchronized with the selected URL date and shared filtered events, so the side calendar and large event card stay consistent.
+- Render filtered events in `EventFeed`; calendar date selections scroll its own container to the matching date group without scrolling the entire page.
