@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { clubs } from "@/data/mock";
 import { pageHead } from "@/lib/page-head";
+import { ClubProfile } from "@/components/beinvolved/club-profile";
 export const Route = createFileRoute("/orgs/$id")({
   beforeLoad: ({ params }) => {
     if (!clubs.some((club) => String(club.id) === params.id)) throw redirect({ to: "/orgs" });
@@ -15,10 +16,6 @@ export const Route = createFileRoute("/orgs/$id")({
 function Organization() {
   const { id } = Route.useParams();
   const club = clubs.find((item) => String(item.id) === id);
-  return (
-    <section className="foundation-page">
-      <h1>{club?.name}</h1>
-      <p className="text-muted-foreground">{club?.category}</p>
-    </section>
-  );
+  if (!club) return null;
+  return <ClubProfile key={club.id} club={club} />;
 }

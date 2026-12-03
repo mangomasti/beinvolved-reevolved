@@ -36,3 +36,4 @@ use the editor.
 - Use TanStack file routes and validated search parameters for navigation; keep page-specific metadata on every content route.
 - Keep discovery ranking and date calculations in browser-safe pure helpers and reuse small club, event, Save and calendar components so later screens share tested behavior.
 - Define organization filter options and matching in one pure module, and reuse the controlled checkbox dropdown so AND/OR behavior stays consistent across discovery screens.
+- Reuse `JoiningFacts` in the profile sidebar and Join dialog, with pure profile helpers for joining eligibility and upcoming events to prevent contradictory club details.
