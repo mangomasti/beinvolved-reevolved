@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Prototype architecture
+- Keep fictional clubs, events, the fixed reference date and join rules in `src/data/mock.ts` so every screen shares the same source.
+- Use `PrototypeProvider` for validated, hydration-safe localStorage state; this front-end prototype must not depend on server services.
+- Put the shared header, navigation and footer in `AppShell` around the root Outlet so all four screens share a consistent frame.
+- Use TanStack file routes and validated search parameters for navigation; keep page-specific metadata on every content route.

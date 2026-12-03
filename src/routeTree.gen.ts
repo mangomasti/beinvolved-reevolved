@@ -10,33 +10,70 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as OrgsRouteImport } from './routes/orgs'
+import { Route as OrgsIndexRouteImport } from './routes/orgs.index'
+import { Route as OrgsIdRouteImport } from './routes/orgs.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrgsRoute = OrgsRouteImport.update({
+  id: '/orgs',
+  path: '/orgs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrgsIndexRoute = OrgsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OrgsRoute,
+} as any)
+const OrgsIdRoute = OrgsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => OrgsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/events': typeof EventsRoute
+  '/orgs': typeof OrgsRouteWithChildren
+  '/orgs/$id': typeof OrgsIdRoute
+  '/orgs/': typeof OrgsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/events': typeof EventsRoute
+  '/orgs/$id': typeof OrgsIdRoute
+  '/orgs': typeof OrgsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/events': typeof EventsRoute
+  '/orgs': typeof OrgsRouteWithChildren
+  '/orgs/$id': typeof OrgsIdRoute
+  '/orgs/': typeof OrgsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/events' | '/orgs' | '/orgs/$id' | '/orgs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/events' | '/orgs/$id' | '/orgs'
+  id: '__root__' | '/' | '/events' | '/orgs' | '/orgs/$id' | '/orgs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EventsRoute: typeof EventsRoute
+  OrgsRoute: typeof OrgsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +85,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orgs': {
+      id: '/orgs'
+      path: '/orgs'
+      fullPath: '/orgs'
+      preLoaderRoute: typeof OrgsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orgs/': {
+      id: '/orgs/'
+      path: '/'
+      fullPath: '/orgs/'
+      preLoaderRoute: typeof OrgsIndexRouteImport
+      parentRoute: typeof OrgsRoute
+    }
+    '/orgs/$id': {
+      id: '/orgs/$id'
+      path: '/$id'
+      fullPath: '/orgs/$id'
+      preLoaderRoute: typeof OrgsIdRouteImport
+      parentRoute: typeof OrgsRoute
+    }
   }
 }
 
+interface OrgsRouteChildren {
+  OrgsIdRoute: typeof OrgsIdRoute
+  OrgsIndexRoute: typeof OrgsIndexRoute
+}
+
+const OrgsRouteChildren: OrgsRouteChildren = {
+  OrgsIdRoute: OrgsIdRoute,
+  OrgsIndexRoute: OrgsIndexRoute,
+}
+
+const OrgsRouteWithChildren = OrgsRoute._addFileChildren(OrgsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EventsRoute: EventsRoute,
+  OrgsRoute: OrgsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
