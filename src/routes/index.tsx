@@ -8,7 +8,6 @@ import { recommendedClubs, upcomingEvents } from "@/lib/discovery";
 import { InterestPicker } from "@/components/beinvolved/interest-picker";
 import { ClubCard } from "@/components/beinvolved/club-card";
 import { EventRow } from "@/components/beinvolved/event-row";
-import { MiniCalendar } from "@/components/beinvolved/mini-calendar";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -39,19 +38,16 @@ function Index() {
           ))}
         </div>
       </section>
-      <div className="home-bottom-grid">
-        <section aria-labelledby="upcoming-heading">
-          <div className="section-heading">
-            <h2 id="upcoming-heading">Upcoming events</h2>
-          </div>
-          <div className="upcoming-event-list">
-            {upcomingEvents(events).map((event) => (
-              <EventRow key={event.id} event={event} />
-            ))}
-          </div>
-        </section>
-        <MiniCalendar />
-      </div>
+      <section aria-labelledby="upcoming-heading">
+        <div className="section-heading">
+          <h2 id="upcoming-heading">Upcoming events</h2>
+        </div>
+        <div className="upcoming-event-list">
+          {upcomingEvents(events).map((event) => (
+            <EventRow key={event.id} event={event} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

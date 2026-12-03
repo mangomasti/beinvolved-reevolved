@@ -20,6 +20,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         chip: "h-8 rounded-full border border-border bg-card px-4 text-[13px] text-muted-foreground hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-primary",
         save: "border border-border bg-card text-muted-foreground shadow-card hover:bg-accent hover:text-primary",
+        filter:
+          "w-full justify-start border border-border bg-card text-foreground hover:border-primary hover:bg-accent",
       },
       size: {
         default: "h-10 px-4 py-2",
