@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { FilterDropdown } from "./filter-dropdown";
 import { EventMonth } from "./event-month";
 import { EventDetails } from "./event-details";
+import { EventCarousel } from "./event-carousel";
 export function EventsScreen({
   date,
   onSelect,
@@ -27,14 +28,10 @@ export function EventsScreen({
   const [openFilter, setOpenFilter] = useState<EventFilterKey | null>(null);
   const [view, setView] = useState<"month" | "list">("month");
   const [month, setMonth] = useState(monthForDate(date));
-  const [expandedId, setExpandedId] = useState<number | null>(null);
   useEffect(() => {
     setMonth(monthForDate(date));
-    setExpandedId(null);
   }, [date]);
   const filtered = filterEvents(events, filters, savedClubIds, savedOnly);
-  const dayEvents = filtered.filter((event) => event.date === date);
-  const openId = dayEvents.some((event) => event.id === expandedId) ? expandedId : dayEvents[0]?.id;
   const dates = [...new Set(filtered.map((event) => event.date))];
   function clear() {
     setFilters({});
@@ -54,7 +51,6 @@ export function EventsScreen({
               open={openFilter === filter.key}
               onOpen={() => setOpenFilter(openFilter === filter.key ? null : filter.key)}
               onToggle={(option) => {
-                setExpandedId(null);
                 setFilters((current) => {
                   const selected = current[filter.key] ?? [];
                   return {
@@ -75,18 +71,17 @@ export function EventsScreen({
               checked={savedOnly}
               onCheckedChange={(value) => {
                 setSavedOnly(value === true);
-                setExpandedId(null);
               }}
             />
             Saved clubs only
           </label>
-          <div className="event-view-toggle" role="group" aria-label="Calendar view">
+          <div className="event-view-toggle" role="group" aria-label="Events view">
             <Button
               variant="segment"
               aria-pressed={view === "month"}
               onClick={() => setView("month")}
             >
-              Month
+              Featured
             </Button>
             <Button
               variant="segment"
@@ -107,6 +102,7 @@ export function EventsScreen({
         </div>
       ) : view === "month" ? (
         <div className="events-month-layout">
+          <EventCarousel events={filtered} date={date} onSelect={onSelect} />
           <EventMonth
             month={month}
             selectedDate={date}
@@ -115,23 +111,6 @@ export function EventsScreen({
             onMonth={setMonth}
             onSelect={onSelect}
           />
-          <section className="event-day-panel" aria-label="Selected day events">
-            <h2>{calendarLabel(date)}</h2>
-            {dayEvents.length ? (
-              <div className="day-event-list">
-                {dayEvents.map((event) => (
-                  <EventDetails
-                    key={event.id}
-                    event={event}
-                    expanded={event.id === openId}
-                    onToggle={() => setExpandedId(event.id)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="no-day-events">No events on this day.</p>
-            )}
-          </section>
         </div>
       ) : (
         <div className="events-list">

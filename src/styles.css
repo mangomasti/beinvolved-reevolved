@@ -1000,7 +1000,7 @@
 }
 .events-month-layout {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) 380px;
   gap: 24px;
   align-items: start;
 }
@@ -1017,33 +1017,38 @@
   align-items: center;
   margin-bottom: 16px;
 }
+.event-month-heading h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
 .month-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 .month-weekday {
-  font-size: 13px;
+  font-size: 12px;
   text-align: center;
-  padding: 8px;
+  padding: 8px 0;
   color: var(--muted-foreground);
 }
 .month-grid .month-cell {
-  height: 80px;
+  height: 52px;
   width: 100%;
   min-width: 0;
-  padding: 8px;
+  padding: 4px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 8px;
-  border: 1px solid var(--border);
+  gap: 3px;
+  border: 2px solid transparent;
+  border-radius: 8px;
 }
 .month-grid .month-cell[aria-pressed="true"] {
-  border: 2px solid var(--primary);
-  padding: 7px;
+  border-color: var(--primary);
+  background: var(--accent);
 }
 .month-grid .month-cell.empty {
-  background: var(--background);
+  background: transparent;
 }
 .month-number {
   width: 28px;
@@ -1211,4 +1216,74 @@
 }
 .events-list .event-host {
   margin-top: 0;
+}
+.event-carousel {
+  min-width: 0;
+}
+.event-carousel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+.event-carousel-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.event-carousel-navigation > span {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  min-width: 72px;
+  text-align: right;
+  margin-right: 8px;
+}
+.featured-event-slide {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: event-slide-in 180ms ease-out;
+}
+.featured-event-image {
+  height: 210px;
+  aspect-ratio: auto;
+}
+.featured-event-slide .calendar-event {
+  padding: 24px 28px 28px;
+  min-height: 300px;
+}
+.featured-event-slide h3 {
+  font-size: 28px;
+  line-height: 36px;
+  margin-top: 4px;
+}
+.featured-event-slide .event-description {
+  font-size: 15px;
+  line-height: 24px;
+  display: block;
+  min-height: 48px;
+}
+.featured-event-slide .event-host,
+.featured-event-slide .event-location,
+.featured-event-slide .event-cost {
+  font-size: 15px;
+}
+.featured-event-empty {
+  min-height: 510px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+@keyframes event-slide-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
