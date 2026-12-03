@@ -34,3 +34,4 @@ use the editor.
 - Use `PrototypeProvider` for validated, hydration-safe localStorage state; this front-end prototype must not depend on server services.
 - Put the shared header, navigation and footer in `AppShell` around the root Outlet so all four screens share a consistent frame.
 - Use TanStack file routes and validated search parameters for navigation; keep page-specific metadata on every content route.
+- Keep discovery ranking and date calculations in browser-safe pure helpers and reuse small club, event, Save and calendar components so later screens share tested behavior.
