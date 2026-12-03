@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
+import { EventsScreen } from "@/components/beinvolved/events-screen";
 interface EventSearch {
   date?: string;
 }
@@ -20,9 +21,14 @@ export const Route = createFileRoute("/events")({
   component: Events,
 });
 function Events() {
+  const { date } = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
-    <section className="foundation-page">
-      <h1>Events</h1>
-    </section>
+    <EventsScreen
+      date={date ?? "2026-12-04"}
+      onSelect={(selected) => {
+        void navigate({ search: { date: selected }, resetScroll: false });
+      }}
+    />
   );
 }

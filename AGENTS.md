@@ -37,3 +37,4 @@ use the editor.
 - Keep discovery ranking and date calculations in browser-safe pure helpers and reuse small club, event, Save and calendar components so later screens share tested behavior.
 - Define organization filter options and matching in one pure module, and reuse the controlled checkbox dropdown so AND/OR behavior stays consistent across discovery screens.
 - Reuse `JoiningFacts` in the profile sidebar and Join dialog, with pure profile helpers for joining eligibility and upcoming events to prevent contradictory club details.
+- Keep calendar generation, inherited event filters and date ranges in pure UTC helpers; use Sunday–Saturday weeks to match the calendar headings and share event detail rendering between Month and List.

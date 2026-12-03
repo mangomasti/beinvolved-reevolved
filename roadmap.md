@@ -5,5 +5,5 @@
 - [x] Step 3: Organizations — all ten filters, search, saved clubs, Show more and empty state.
 - [x] Show filters with three options or fewer without dropdowns.
 - [x] Step 4: Organization profile — Join, Contact, photos, timeline and joining facts.
-- [ ] Step 5: Events — waiting for its build step.
+- [x] Step 5: Events — Month/List, filters, saved-club dots, day details and prototype messages.
 - [ ] Step 6: Polish — waiting for its build step.

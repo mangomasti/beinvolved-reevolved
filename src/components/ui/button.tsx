@@ -22,6 +22,9 @@ const buttonVariants = cva(
         save: "border border-border bg-card text-muted-foreground shadow-card hover:bg-accent hover:text-primary",
         filter:
           "w-full justify-start border border-border bg-card text-foreground hover:border-primary hover:bg-accent",
+        segment:
+          "rounded-md bg-card text-muted-foreground hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground",
+        calendarDay: "rounded-none bg-card text-foreground hover:bg-accent aria-pressed:bg-accent",
       },
       size: {
         default: "h-10 px-4 py-2",
