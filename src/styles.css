@@ -1305,3 +1305,10 @@ a:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+.saved-page { display: flex; flex-direction: column; gap: 24px; padding-block: 8px 48px; }
+.saved-page h1 { font-family: "Source Serif 4", serif; font-weight: 600; font-size: 32px; }
+.saved-count { color: var(--muted-foreground); }
+.saved-list { display: flex; flex-direction: column; gap: 16px; }
+.saved-empty { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.nav-count { margin-left: 6px; font-size: 12px; background: var(--primary); color: var(--primary-foreground); border-radius: 999px; padding: 1px 7px; }

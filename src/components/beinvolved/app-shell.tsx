@@ -3,11 +3,13 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, UserRound } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
+import { usePrototype } from "@/context/prototype-context";
 import logo from "@/assets/iu-mark.png.asset.json";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const { savedClubIds } = usePrototype();
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     void navigate({ to: "/orgs", search: query.trim() ? { q: query.trim() } : {} });
@@ -66,6 +68,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </TooltipTrigger>
             <TooltipContent>Coming soon</TooltipContent>
           </Tooltip>
+          <Link to="/saved" className="nav-link">
+            Saved clubs
+            {savedClubIds.length > 0 && <span className="nav-count">{savedClubIds.length}</span>}
+          </Link>
         </div>
       </nav>
       <main className="content-width main-content">{children}</main>
